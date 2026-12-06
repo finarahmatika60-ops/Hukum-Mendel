@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MENDEL CROSSING LAB</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<!-- ============ HALAMAN PEMBUKA ============ -->
+<section id="page-intro" class="page active">
+  <div class="intro-container">
+    <div class="dna-anim">🧬</div>
+    <h1>MENDEL CROSSING LAB</h1>
+    <h2>Laboratorium Persilangan Monohibrid dan Dihibrid</h2>
+    <p class="opening-text">
+      Selamat datang di laboratorium persilangan! Siapkah kamu menjadi ilmuwan 
+      genetika dan membuktikan bagaimana sifat diwariskan?
+    </p>
+    <button class="btn-primary" onclick="goTo('page-identity')">MULAI PRAKTIKUM</button>
+    <button class="btn-secondary" onclick="goTo('page-guide')">📖 Petunjuk Penggunaan</button>
+  </div>
+</section>
+
+<!-- ============ HALAMAN PETUNJUK ============ -->
+<section id="page-guide" class="page">
+  <div class="card">
+    <h2>📖 Petunjuk Penggunaan</h2>
+    <ol class="guide-list">
+      <li>Isi identitas terlebih dahulu.</li>
+      <li>Pilih laboratorium yang akan dikerjakan.</li>
+      <li>Baca setiap instruksi dengan teliti.</li>
+      <li>Isi semua kolom jawaban sendiri.</li>
+      <li>Periksa jawaban.</li>
+      <li>Selesaikan kedua aktivitas.</li>
+      <li>Unduh laporan PDF.</li>
+      <li>Kumpulkan laporan kepada guru.</li>
+    </ol>
+    <button class="btn-primary" onclick="goTo('page-intro')">Kembali</button>
+  </div>
+</section>
+
+<!-- ============ HALAMAN IDENTITAS ============ -->
+<section id="page-identity" class="page">
+  <div class="card">
+    <h2>Identitas Ilmuwan</h2>
+    <form id="identity-form" onsubmit="saveIdentity(event)">
+      <label>Nama Lengkap <input type="text" id="inp-name" required></label>
+      <label>Kelas <input type="text" id="inp-class" required></label>
+      <label>Nomor Absen <input type="number" id="inp-absen" required></label>
+      <label>Nama Sekolah <input type="text" id="inp-school" required></label>
+      <button type="submit" class="btn-primary">MULAI MENGERJAKAN</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ MENU UTAMA ============ -->
+<section id="page-menu" class="page">
+  <div class="menu-header">
+    <h2>Pilih Laboratorium</h2>
+    <p id="student-greeting"></p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card" onclick="goTo('page-mono')">
+      <div class="icon">🐇</div>
+      <h3>LABORATORIUM MONOHIBRID</h3>
+      <p>Simulasi persilangan dengan memperhatikan satu sifat beda.</p>
+      <span class="progress-badge" id="badge-mono">Belum dikerjakan</span>
+    </div>
+    <div class="menu-card" onclick="goTo('page-di')">
+      <div class="icon">🌽</div>
+      <h3>LABORATORIUM DIHIBRID</h3>
+      <p>Simulasi persilangan dengan memperhatikan dua sifat beda.</p>
+      <span class="progress-badge" id="badge-di">Belum dikerjakan</span>
+    </div>
+  </div>
+  <button class="btn-primary" onclick="goTo('page-result')">📊 Lihat Hasil Akhir</button>
+</section>
+
+<!-- ============ LAB MONOHIBRID ============ -->
+<section id="page-mono" class="page">
+  <button class="btn-back" onclick="goTo('page-menu')">← Kembali ke Menu</button>
+  <h2>🐇 Laboratorium Monohibrid</h2>
+  <p class="subtitle">B = bulu hitam (dominan) · b = bulu putih (resesif)</p>
+
+  <!-- TAHAP 1 -->
+  <div class="stage">
+    <h3>Tahap 1: Persilangan Parental (P)</h3>
+    <p>Induk 1: <b>BB</b> (hitam) &nbsp;×&nbsp; Induk 2: <b>bb</b> (putih)</p>
+    <p class="instruction">Perhatikan kedua induk tersebut. Tentukan gamet yang dapat dihasilkan masing-masing induk!</p>
+    <label>Gamet Induk 1 (BB): <input id="m-g1" class="answer-input"></label>
+    <label>Gamet Induk 2 (bb): <input id="m-g2" class="answer-input"></label>
+  </div>
+
+  <!-- TAHAP 2 -->
+  <div class="stage">
+    <h3>Tahap 2: Menentukan Filial 1 (F1)</h3>
+    <p class="instruction">Isi kotak Punnett untuk persilangan BB × bb, lalu tentukan genotipe dan fenotipe F1.</p>
+    <table class="punnett" id="punnett-f1"></table>
+    <label>Genotipe F1: <input id="m-f1-geno" class="answer-input"></label>
+    <label>Fenotipe F1: <input id="m-f1-feno" class="answer-input"></label>
+  </div>
+
+  <!-- TAHAP 3 -->
+  <div class="stage">
+    <h3>Tahap 3: Persilangan F1 (Bb × Bb)</h3>
+    <label>Gamet Induk 1 (Bb): <input id="m-g3" class="answer-input"></label>
+    <label>Gamet Induk 2 (Bb): <input id="m-g4" class="answer-input"></label>
+    <p class="instruction">Isi 4 kotak Punnett berikut dengan kombinasi alel dari gamet yang bertemu.</p>
+    <table class="punnett" id="punnett-f2"></table>
+  </div>
+
+  <!-- TAHAP 4 -->
+  <div class="stage">
+    <h3>Tahap 4: Analisis Hasil</h3>
+    <label>Perbandingan Genotipe: <input id="m-ratio-geno" class="answer-input" placeholder="contoh: 1:2:1"></label>
+    <label>Perbandingan Fenotipe: <input id="m-ratio-feno" class="answer-input" placeholder="contoh: 3:1"></label>
+    <label>Kesimpulan: <textarea id="m-conclusion" class="answer-input"></textarea></label>
+  </div>
+
+  <button class="btn-primary" onclick="checkMono()">✅ PERIKSA JAWABAN</button>
+  <button class="btn-secondary" onclick="resetMono()">🔄 COBA LAGI</button>
+  <div id="feedback-mono" class="feedback-box"></div>
+</section>
+
+<!-- ============ LAB DIHIBRID ============ -->
+<section id="page-di" class="page">
+  <button class="btn-back" onclick="goTo('page-menu')">← Kembali ke Menu</button>
+  <h2>🌽 Laboratorium Dihibrid</h2>
+  <p class="subtitle">Y = kuning (dominan) · y = putih · S = halus (dominan) · s = keriput</p>
+
+  <!-- TAHAP 1 -->
+  <div class="stage">
+    <h3>Tahap 1: Persilangan Parental (P)</h3>
+    <p>Induk 1: <b>YYSS</b> (kuning-halus) &nbsp;×&nbsp; Induk 2: <b>yyss</b> (putih-keriput)</p>
+    <label>Gamet Induk 1 (YYSS): <input id="d-g1" class="answer-input"></label>
+    <label>Gamet Induk 2 (yyss): <input id="d-g2" class="answer-input"></label>
+  </div>
+
+  <!-- TAHAP 2 -->
+  <div class="stage">
+    <h3>Tahap 2: Menentukan Filial 1 (F1)</h3>
+    <label>Genotipe F1: <input id="d-f1-geno" class="answer-input"></label>
+    <label>Fenotipe F1: <input id="d-f1-feno" class="answer-input"></label>
+  </div>
+
+  <!-- TAHAP 3 -->
+  <div class="stage">
+    <h3>Tahap 3: Menentukan Gamet F1 (YySs × YySs)</h3>
+    <p class="instruction">Setiap induk memiliki dua pasang alel. Tentukan empat macam gamet yang dapat terbentuk!</p>
+    <div class="gamet-grid">
+      <input id="d-g3a" class="answer-input" placeholder="Gamet 1">
+      <input id="d-g3b" class="answer-input" placeholder="Gamet 2">
+      <input id="d-g3c" class="answer-input" placeholder="Gamet 3">
+      <input id="d-g3d" class="answer-input" placeholder="Gamet 4">
+    </div>
+  </div>
+
+  <!-- TAHAP 4 -->
+  <div class="stage">
+    <h3>Tahap 4: Kotak Punnett 4 × 4</h3>
+    <p class="instruction">Isi seluruh 16 kotak dengan kombinasi alel dari gamet yang bertemu.</p>
+    <table class="punnett" id="punnett-di"></table>
+  </div>
+
+  <!-- TAHAP 5 -->
+  <div class="stage">
+    <h3>Tahap 5: Analisis Fenotipe</h3>
+    <label>Kuning Halus: <input type="number" id="d-fen-kh" class="answer-input small"></label>
+    <label>Kuning Keriput: <input type="number" id="d-fen-kk" class="answer-input small"></label>
+    <label>Putih Halus: <input type="number" id="d-fen-ph" class="answer-input small"></label>
+    <label>Putih Keriput: <input type="number" id="d-fen-pk" class="answer-input small"></label>
+    <label>Rasio Fenotipe: <input id="d-ratio" class="answer-input" placeholder="contoh: 9:3:3:1"></label>
+  </div>
+
+  <button class="btn-primary" onclick="checkDi()">✅ PERIKSA JAWABAN</button>
+  <button class="btn-secondary" onclick="resetDi()">🔄 COBA LAGI</button>
+  <div id="feedback-di" class="feedback-box"></div>
+</section>
+
+<!-- ============ HALAMAN HASIL ============ -->
+<section id="page-result" class="page">
+  <div class="card report" id="report-content">
+    <h2>📋 LAPORAN PRAKTIKUM DIGITAL</h2>
+    <h3>MENDEL CROSSING LAB</h3>
+    <hr>
+    <div class="identity-report" id="report-identity"></div>
+    <hr>
+    <h4>Nilai Monohibrid: <span id="report-mono-score">-</span></h4>
+    <h4>Nilai Dihibrid: <span id="report-di-score">-</span></h4>
+    <h4>Jumlah Benar: <span id="report-correct">-</span></h4>
+    <h4>Jumlah Salah: <span id="report-wrong">-</span></h4>
+    <h4>Nilai Akhir: <span id="report-final">-</span></h4>
+    <h4>Status: <span id="report-status">-</span></h4>
+    <hr>
+    <p class="submission-code">Kode Pengumpulan: <b id="report-code">-</b></p>
+  </div>
+  <button class="btn-primary" onclick="downloadPDF()">📥 UNDUH HASIL PENGERJAAN (PDF)</button>
+  <button class="btn-secondary" onclick="goTo('page-menu')">← Kembali</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
