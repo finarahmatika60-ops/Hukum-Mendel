@@ -101,3 +101,55 @@ input:focus, textarea:focus { border-color:#8a7ff0; outline:none; box-shadow:0 0
 @media (max-width:400px) {
   .punnett td, .punnett th { width:45px; height:45px; font-size:.75rem; }
 }
+/* ===== TAMBAHAN REVISI ===== */
+
+/* Status kesimpulan */
+.conclusion-status {
+  display:inline-block; font-size:.8rem; padding:4px 12px; border-radius:12px;
+  margin-top:6px; background:#fff3d4; color:#b9770e; font-weight:600;
+}
+.conclusion-status.filled { background:#d4f5e0; color:#1e8449; }
+
+/* Grid gamet dihibrid */
+.gamet-grid {
+  display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:12px 0;
+}
+
+/* Grid genotipe */
+.genotype-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0;
+}
+.genotype-grid label { font-weight:500; font-size:.9rem; }
+.genotype-detail { margin:18px 0; background:#faf8ff; padding:15px; border-radius:12px; }
+.genotype-detail summary { cursor:pointer; font-weight:600; color:#5b4bcf; }
+
+/* Catatan nilai guru */
+.grade-note {
+  background:#fff3d4; color:#b9770e; padding:10px 14px; border-radius:8px;
+  font-size:.9rem; margin:12px 0; border-left:4px solid #f39c12;
+}
+
+/* Header Punnett otomatis (read-only look) */
+.punnett th {
+  background:#e0d7ff; color:#5b4bcf; font-weight:700; position:relative;
+}
+.punnett th.auto-filled::after {
+  content:'✓'; position:absolute; top:2px; right:4px;
+  font-size:.7rem; color:#27ae60; font-weight:900;
+}
+
+/* Poin badge pada judul tahap */
+.stage h3 { display:flex; justify-content:space-between; align-items:center; }
+.stage h3::after {
+  content:attr(data-points); font-size:.8rem; background:#f0ecff;
+  color:#6c5ce7; padding:3px 10px; border-radius:10px; font-weight:600;
+}
+
+/* Tombol simpan */
+button.btn-secondary { transition:.25s; }
+button.btn-secondary:hover { transform:translateY(-2px); }
+
+/* Responsif grid genotipe */
+@media (max-width:600px) {
+  .genotype-grid { grid-template-columns:repeat(2,1fr); }
+}
